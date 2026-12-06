@@ -1,1 +1,0 @@
-"""Clases del negocio (modelo)."""
