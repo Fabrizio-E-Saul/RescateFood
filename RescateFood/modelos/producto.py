@@ -108,7 +108,6 @@ class Producto:
 
     # ---- Algoritmo de descuento ----
     def preciofinal(self):
-        """precio final = precio original x (1 - descuento / 100)"""
         return round(self.preciooriginal * (1 - self.descuento / 100), 2)
 
     def ahorrounitario(self):
