@@ -10,8 +10,6 @@ from modelos.errores import ErrorValidacion
 
 
 class Usuario(ABC):
-    """Clase abstracta: no se puede instanciar directamente.
-    Agrupa lo comun a comerciantes, compradores y administradores."""
 
     def __init__(self, idusuario, nombre, dni, telefono, usuario,
                  estado="activo", advertencias=0):
@@ -23,7 +21,6 @@ class Usuario(ABC):
         self.estado = estado
         self.advertencias = advertencias
 
-    # ---- Encapsulamiento: atributos privados con validacion ----
     @property
     def nombre(self):
         return self.__nombre
@@ -67,7 +64,6 @@ class Usuario(ABC):
     def estaactivo(self):
         return self.estado == "activo"
 
-    # ---- Abstraccion + polimorfismo: cada hijo lo implementa a su modo ----
     @abstractmethod
     def rol(self):
         pass
@@ -78,8 +74,6 @@ class Usuario(ABC):
 
 
 class Comerciante(Usuario):
-    """Herencia: un comerciante ES un usuario y ademas tiene un puesto."""
-
     def __init__(self, idusuario, nombre, dni, telefono, usuario,
                  puesto, estado="activo", advertencias=0):
         super().__init__(idusuario, nombre, dni, telefono, usuario, estado, advertencias)
