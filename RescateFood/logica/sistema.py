@@ -18,8 +18,7 @@ from logica.gestorestadisticas import GestorEstadisticas
 
 class Sistema(GestorUsuarios, GestorProductos, GestorReservas,
               GestorResenas, GestorMedidas, GestorEstadisticas):
-    """Composicion: el sistema TIENE una base de datos (self.bd).
-    Herencia multiple: el sistema HEREDA los metodos de cada gestor."""
+    """Composicion: el sistema TIENE una base de datos (self.bd)."""
 
     def __init__(self, ruta=RUTABD):
         self.bd = BaseDatos(ruta)
